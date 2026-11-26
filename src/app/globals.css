@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+/*
+ * El diseño de Google AI Studio: negro, blanco y grises, sobre el video del inicio. Las fuentes las carga
+ * next/font (layout.tsx) y llegan como variables: por eso van en @theme inline.
+ */
+@theme inline {
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  --color-canvas: #000000;
+  --color-surface: #0a0a0a;
+  --color-surface-elevated: #141414;
+  --color-ink: #ffffff;
+  --color-ink-muted: #b3b3b3;
+  --color-ink-subtle: #808080;
+  --color-line: rgba(255, 255, 255, 0.24);
+  --color-line-strong: rgba(255, 255, 255, 0.58);
+  --color-accent: #ffffff;
+  --color-danger: #f87171;
+  --color-danger-bg: rgba(248, 113, 113, 0.1);
+  --color-warning: #fbbf24;
+  --color-warning-bg: rgba(251, 191, 36, 0.1);
+  --color-success: #4ade80;
+  --color-success-bg: rgba(74, 222, 128, 0.1);
+
+  --radius-pill: 9999px;
+  --radius-card: 1rem;
+  --radius-field: 0.75rem;
+
+  --shadow-soft: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* La barra queda fija arriba: una sección a la que se salta por un ancla empieza debajo de ella. */
+    scroll-padding-top: 5rem;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  @media (min-width: 40rem) {
+    html {
+      scroll-padding-top: 5.5rem;
+    }
+  }
+
+  /* clip y no hidden: hidden lo vuelve un contenedor de scroll, y la barra sticky dejaría de quedar fija. */
+  body {
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-ink);
+  color: var(--color-canvas);
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: var(--radius-pill);
+}
+
+.skip-link:focus {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-line-strong);
+  padding: 0.625rem 1.625rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  background-color: transparent;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn:hover:not(:disabled) {
+  background-color: var(--color-ink);
+  color: var(--color-canvas);
+  border-color: var(--color-ink);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-solid {
+  background-color: var(--color-ink);
+  color: var(--color-canvas);
+  border-color: var(--color-ink);
+}
+
+.btn-solid:hover:not(:disabled) {
+  background-color: #e5e5e5;
+  color: var(--color-canvas);
+  border-color: #e5e5e5;
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-line-strong);
+  color: var(--color-ink);
+  background-color: transparent;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-icon:hover {
+  background-color: var(--color-ink);
+  color: var(--color-canvas);
+  border-color: var(--color-ink);
+}
+
+.field {
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: var(--radius-field);
+  border: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+  padding: 0.6875rem 0.875rem;
+  font-size: 0.9375rem;
+  color: var(--color-ink);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.field::placeholder {
+  color: var(--color-ink-subtle);
+}
+
+.field:hover {
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.field:focus {
+  border-color: var(--color-ink);
+  outline: none;
+}
+
+.field-error {
+  border-color: var(--color-danger);
+}
+
+.field-error:focus {
+  border-color: var(--color-danger);
+}
+
+.honeypot-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.stamp-ring {
+  animation: slow-spin 28s linear infinite;
+}
+
+.group:hover .stamp-ring {
+  animation-duration: 12s;
+}
+
+@keyframes spin-loader {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.icon-spin {
+  animation: spin-loader 0.85s linear infinite;
+}
+
+.reveal-section {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .stamp-ring,
+  .icon-spin {
+    animation: none;
+  }
+
+  .btn,
+  .btn-icon,
+  .field,
+  .reveal-section {
+    transition: none;
+  }
+}
